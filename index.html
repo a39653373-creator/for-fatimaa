@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Fatimaa — From Adeeb</title>
+  <meta name="description" content="An honest, heartfelt sorry letter written for Fatimaa (Fatiii) by Adeeb." />
+  <style>
+    :root {
+      --velvet-deep: #1b0f11;
+      --velvet-mid: #2b1619;
+      --velvet-glow: #472125;
+      --paper-bg: #f6eee3;
+      --paper-sheet: #fcf8f2;
+      --paper-edge: #e3d5c3;
+      --ink-main: #2d1c1b;
+      --ink-soft: #5c4340;
+      --ink-muted: #846a64;
+      --rose-seal: #8c2a34;
+      --rose-seal-dark: #631b23;
+      --rose-blush: #d69ca0;
+      --gold: #b58d4c;
+      --gold-soft: #d7be8d;
+      --gold-faint: rgba(181, 141, 76, 0.28);
+      --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+      --script: "Snell Roundhand", "Apple Chancery", "Zapfino", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--serif);
+      color: var(--ink-main);
+      background: var(--velvet-deep);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background 1.2s ease;
+    }
+
+    body.is-open {
+      background: var(--paper-bg);
+    }
+
+    /* Subtle tactile grain overlay */
+    .grain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient floating petals & golden dust canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Minimal floating sound toggle */
+    .sound-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(215, 190, 141, 0.35);
+      background: rgba(27, 15, 17, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f3e6d6;
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    body.is-open .sound-btn {
+      background: rgba(252, 248, 242, 0.85);
+      border-color: rgba(181, 141, 76, 0.4);
+      color: var(--ink-main);
+    }
+
+    .sound-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+    }
+
+    .sound-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .sound-bars span {
+      display: block;
+      width: 2px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .sound-btn.playing .sound-bars span:nth-child(1) { animation: barPulse 0.9s ease-in-out infinite; }
+    .sound-btn.playing .sound-bars span:nth-child(2) { animation: barPulse 0.7s ease-in-out infinite 0.2s; }
+    .sound-btn.playing .sound-bars span:nth-child(3) { animation: barPulse 1.05s ease-in-out infinite 0.35s; }
+
+    @keyframes barPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    /* ==================== STAGE 1: INTRO & SEALED ENVELOPE ==================== */
+    #intro-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(140, 42, 52, 0.28) 0%, rgba(27, 15, 17, 0.92) 60%, #140a0c 100%);
+      transition: opacity 0.95s ease, visibility 0.95s ease, transform 0.95s ease;
+    }
+
+    #intro-stage.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .intro-eyebrow {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeRise 1s ease 0.25s forwards;
+    }
+
+    .intro-name {
+      margin-top: 14px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(2.8rem, 9vw, 5.2rem);
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      color: #fdf6ec;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeRise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .intro-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0 34px;
+      opacity: 0;
+      animation: fadeRise 1s ease 1.15s forwards;
+    }
+
+    .intro-divider span {
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(215, 190, 141, 0.65));
+    }
+
+    .intro-divider span:last-child {
+      background: linear-gradient(90deg, rgba(215, 190, 141, 0.65), transparent);
+    }
+
+    .intro-divider svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--gold-soft);
+      opacity: 0.9;
+    }
+
+    .intro-nickname {
+      margin-top: 8px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.05rem, 3.2vw, 1.32rem);
+      letter-spacing: 0.08em;
+      color: rgba(245, 224, 210, 0.78);
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeRise 1.1s ease 0.95s forwards;
+    }
+
+    /* Realistic 3D Wax-Sealed Envelope */
+    .envelope-wrap {
+      position: relative;
+      width: min(330px, 84vw);
+      height: min(214px, 54.5vw);
+      perspective: 1100px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeRise 1.1s ease 1.35s forwards;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+      background: none;
+    }
+
+    .envelope-wrap:hover .envelope {
+      transform: translateY(-6px) rotateX(4deg);
+    }
+
+    .envelope-wrap:focus-visible {
+      outline: 2px solid var(--gold-soft);
+      outline-offset: 10px;
+      border-radius: 8px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.55));
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: linear-gradient(160deg, #f3e8d9 0%, #e7d8c5 100%);
+      border: 1px solid rgba(181, 141, 76, 0.35);
+    }
+
+    /* Inner paper card peeking upward on open */
+    .env-letter-preview {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 10%;
+      bottom: 8%;
+      border-radius: 4px;
+      background: #fffcf7;
+      border: 1px solid rgba(181, 141, 76, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: var(--ink-main);
+      font-style: italic;
+      font-size: clamp(1rem, 3.6vw, 1.2rem);
+      box-shadow: 0 4px 18px rgba(45, 28, 27, 0.12);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      z-index: 2;
+    }
+
+    .env-letter-preview small {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .env-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 0 0 6px 6px;
+      background:
+        linear-gradient(145deg, transparent 49.6%, rgba(160, 128, 92, 0.14) 50%, #f5ece0 50.4%) left / 50.5% 100% no-repeat,
+        linear-gradient(215deg, transparent 49.6%, rgba(160, 128, 92, 0.14) 50%, #efe3d2 50.4%) right / 50.5% 100% no-repeat;
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      box-shadow: inset 0 -1px 0 rgba(181, 141, 76, 0.25);
+    }
+
+    .env-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 45%, rgba(133, 98, 66, 0.12));
+    }
+
+    /* Bottom triangle fold line */
+    .env-bottom-fold {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      background: linear-gradient(180deg, #f8f1e6 0%, #eadbc7 100%);
+      border-bottom: 1px solid rgba(181, 141, 76, 0.35);
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* Top hinged flap */
+    .env-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 58%;
+      z-index: 5;
+      transform-origin: top center;
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.36s;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(180deg, #faf4ea 0%, #e8d7c2 100%);
+      filter: drop-shadow(0 4px 6px rgba(45, 28, 27, 0.15));
+      border-radius: 6px 6px 0 0;
+    }
+
+    /* Wax seal */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 56px;
+      height: 56px;
+      margin: -28px 0 0 -28px;
+      z-index: 6;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #b7424d 0%, var(--rose-seal) 55%, var(--rose-seal-dark) 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.42),
+        inset 0 2px 3px rgba(255, 210, 210, 0.35),
+        inset 0 -3px 6px rgba(40, 8, 12, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px solid rgba(240, 200, 185, 0.35);
+    }
+
+    .wax-seal svg {
+      width: 22px;
+      height: 22px;
+      fill: #f7dfd7;
+      filter: drop-shadow(0 1px 1px rgba(45, 8, 12, 0.5));
+    }
+
+    .envelope-wrap:hover .wax-seal {
+      transform: scale(1.07);
+    }
+
+    /* Open state animations */
+    .envelope-wrap.opening .wax-seal {
+      transform: scale(1.32) rotate(-14deg);
+      opacity: 0;
+    }
+
+    .envelope-wrap.opening .env-flap {
+      transform: rotateX(178deg);
+      z-index: 1;
+    }
+
+    .envelope-wrap.opening .env-letter-preview {
+      transform: translateY(-58%);
+    }
+
+    .open-hint {
+      margin-top: 28px;
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 232, 216, 0.78);
+      opacity: 0;
+      animation: fadeRise 1s ease 1.7s forwards, gentlePulse 2.8s ease-in-out 2.7s infinite;
+    }
+
+    @keyframes fadeRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.62; }
+      50% { opacity: 1; }
+    }
+
+    /* ==================== STAGE 2: THE FULL SORRY LETTER ==================== */
+    #letter-stage {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      padding: 64px 18px 88px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px);
+      transition: opacity 1s ease 0.2s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, visibility 0s linear 0.2s;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(214, 156, 160, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(181, 141, 76, 0.12) 0%, transparent 50%),
+        var(--paper-bg);
+    }
+
+    #letter-stage.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Top miniature header inside letter view */
+    .stage-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .stage-header .kicker {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .stage-header .recipient-title {
+      margin-top: 8px;
+      font-size: clamp(2rem, 5.8vw, 3rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-main);
+      letter-spacing: 0.02em;
+    }
+
+    .stage-header .header-line {
+      width: 68px;
+      height: 1px;
+      background: var(--gold-soft);
+      margin: 18px auto 0;
+    }
+
+    /* Fine Stationery Letter Sheet */
+    .stationery {
+      position: relative;
+      background: var(--paper-sheet);
+      border: 1px solid var(--paper-edge);
+      border-radius: 4px;
+      padding: clamp(30px, 6vw, 64px) clamp(22px, 6vw, 60px);
+      box-shadow:
+        0 28px 65px rgba(72, 46, 38, 0.1),
+        0 4px 12px rgba(72, 46, 38, 0.05);
+    }
+
+    /* Delicate double hairline frame */
+    .stationery::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid var(--gold-faint);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .letter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(181, 141, 76, 0.22);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .salutation {
+      font-size: clamp(1.38rem, 3.6vw, 1.7rem);
+      font-style: italic;
+      color: var(--rose-seal);
+      margin-bottom: 24px;
+    }
+
+    .letter-body p {
+      font-size: clamp(1.04rem, 2.6vw, 1.16rem);
+      line-height: 1.92;
+      color: var(--ink-main);
+      margin-bottom: 20px;
+      letter-spacing: 0.008em;
+    }
+
+    .letter-body p.highlight-line {
+      font-style: italic;
+      font-size: clamp(1.12rem, 2.8vw, 1.24rem);
+      color: var(--rose-seal);
+      border-left: 2px solid var(--gold-soft);
+      padding-left: 18px;
+      margin: 26px 0;
+    }
+
+    /* Ink settle reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .signature-block {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(181, 141, 76, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sig-text .closing {
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
+    .sig-text .sender-name {
+      margin-top: 6px;
+      font-family: var(--script), var(--serif);
+      font-style: italic;
+      font-size: clamp(1.75rem, 5vw, 2.3rem);
+      color: var(--ink-main);
+      line-height: 1.15;
+    }
+
+    .mini-wax {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #b7424d 0%, var(--rose-seal) 60%, var(--rose-seal-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(140, 42, 52, 0.28);
+      flex-shrink: 0;
+    }
+
+    .mini-wax svg {
+      width: 18px;
+      height: 18px;
+      fill: #f9e4dc;
+    }
+
+    /* ==================== SECTION 2: THREE QUIET PROMISES ==================== */
+    .promises-section {
+      margin-top: 56px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-heading .kicker {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-heading h2 {
+      margin-top: 6px;
+      font-size: clamp(1.55rem, 4.2vw, 2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-main);
+    }
+
+    .section-heading p {
+      margin-top: 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .promises-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .promises-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .promise-card {
+      position: relative;
+      text-align: left;
+      background: var(--paper-sheet);
+      border: 1px solid var(--paper-edge);
+      border-radius: 4px;
+      padding: 22px 20px;
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      font-family: var(--serif);
+      color: var(--ink-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .promise-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-soft);
+      box-shadow: 0 12px 28px rgba(72, 46, 38, 0.08);
+    }
+
+    .promise-card .num {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .promise-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(181, 141, 76, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: transparent;
+      transition: all 0.35s ease;
+    }
+
+    .promise-card.sealed {
+      border-color: rgba(140, 42, 52, 0.4);
+      background: #fdf6f2;
+    }
+
+    .promise-card.sealed .promise-check {
+      background: var(--rose-seal);
+      border-color: var(--rose-seal);
+      color: #fdf6ec;
+    }
+
+    .promise-card h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .promise-card p {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--ink-soft);
+    }
+
+    /* ==================== SECTION 3: SWEET FORGIVENESS ASK ==================== */
+    .ask-section {
+      margin-top: 56px;
+      text-align: center;
+      background: var(--paper-sheet);
+      border: 1px solid var(--paper-edge);
+      border-radius: 4px;
+      padding: clamp(32px, 6vw, 48px) clamp(20px, 5vw, 42px);
+      box-shadow: 0 20px 50px rgba(72, 46, 38, 0.08);
+    }
+
+    .ask-section h2 {
+      font-size: clamp(1.55rem, 4.4vw, 2.15rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-main);
+    }
+
+    .ask-section .ask-sub {
+      margin-top: 10px;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .ask-actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-forgive {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 999px;
+      background: var(--rose-seal);
+      color: #fdf6ec;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(140, 42, 52, 0.28);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-forgive:hover {
+      background: #752029;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(140, 42, 52, 0.34);
+    }
+
+    .btn-still-mad {
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(132, 106, 100, 0.4);
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-still-mad:hover {
+      border-color: var(--ink-soft);
+      color: var(--ink-main);
+    }
+
+    .soft-reply {
+      margin-top: 18px;
+      min-height: 24px;
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--rose-seal);
+      transition: opacity 0.35s ease;
+    }
+
+    /* Celebration state after forgiveness */
+    .forgiven-banner {
+      display: none;
+      margin-top: 8px;
+      animation: fadeRise 0.8s ease forwards;
+    }
+
+    .forgiven-banner.show {
+      display: block;
+    }
+
+    .forgiven-heart {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(140, 42, 52, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: softBeat 1.8s ease-in-out infinite;
+    }
+
+    .forgiven-heart svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--rose-seal);
+    }
+
+    @keyframes softBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .forgiven-banner h3 {
+      font-size: clamp(1.5rem, 4.2vw, 2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--rose-seal);
+    }
+
+    .forgiven-banner p {
+      margin: 12px auto 22px;
+      max-width: 480px;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    .btn-hug {
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--ink-main);
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-hug:hover {
+      background: var(--gold);
+      color: #fffcf7;
+    }
+
+    .hug-count {
+      margin-top: 12px;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .letter-footer {
+      margin-top: 48px;
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .replay-link {
+      margin-top: 10px;
+      display: inline-block;
+      background: none;
+      border: none;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .stationery::before { inset: 8px; }
+      .sound-btn { top: 12px; right: 12px; padding: 7px 12px; }
+      .ask-actions { flex-direction: column; width: 100%; }
+      .btn-forgive, .btn-still-mad { width: 100%; max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <!-- Optional gentle Web Audio music box toggle -->
+  <button id="sound-toggle" class="sound-btn" type="button" aria-label="Toggle background music">
+    <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="sound-label">Music</span>
+  </button>
+
+  <!-- ==================== STAGE 1: HER NAME & SEALED ENVELOPE ==================== -->
+  <section id="intro-stage" aria-label="Opening invitation">
+    <p class="intro-eyebrow">Only for you • Sirf tumhare liye</p>
+    <h1 id="intro-name" class="intro-name">Fatimaa</h1>
+    <p id="intro-nickname" class="intro-nickname">Meri Fatiii</p>
+
+    <div class="intro-divider" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span></span>
+    </div>
+
+    <button id="envelope-btn" class="envelope-wrap" type="button" aria-label="Open the sorry letter envelope">
+      <div class="envelope">
+        <div class="env-back"></div>
+        <div class="env-letter-preview">
+          <span id="preview-greeting">Dear Fatimaa,</span>
+          <small>From Adeeb • Pure sach aur dil se</small>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-bottom-fold"></div>
+        <div class="env-flap"></div>
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+      </div>
+    </button>
+
+    <p class="open-hint">Tap the seal to open • Kholne ke liye tap karo</p>
+  </section>
+
+  <!-- ==================== STAGE 2: FULL SORRY LETTER ==================== -->
+  <main id="letter-stage" aria-label="Sorry letter">
+    <div class="container">
+      <header class="stage-header">
+        <p class="kicker">An Honest Letter • Ek Sachcha Khat</p>
+        <p id="header-name" class="recipient-title">For Fatimaa</p>
+        <div class="header-line" aria-hidden="true"></div>
+      </header>
+
+      <article class="stationery">
+        <div class="letter-meta">
+          <span id="letter-date">Today</span>
+          <span>With total honesty • From Adeeb</span>
+        </div>
+
+        <p id="letter-salutation" class="salutation">Dear Fatimaa (Meri Fatiii),</p>
+
+        <div id="letter-body" class="letter-body"></div>
+
+        <div class="signature-block reveal">
+          <div class="sig-text">
+            <p class="closing">Truly sorry &amp; always yours,</p>
+            <p id="sender-name" class="sender-name">Adeeb</p>
+          </div>
+          <div class="mini-wax" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- Three Trust-Rebuilding Commitments -->
+      <section class="promises-section" aria-labelledby="promises-title">
+        <div class="section-heading reveal">
+          <p class="kicker">Not just words • Sirf vaade nahi</p>
+          <h2 id="promises-title">How I will rebuild your trust</h2>
+          <p>Har card par tap karke ise mere liye lock kar do</p>
+        </div>
+        <div id="promises-grid" class="promises-grid"></div>
+      </section>
+
+      <!-- Respectful Forgiveness & Space Section -->
+      <section class="ask-section reveal" aria-labelledby="ask-title">
+        <div id="ask-prompt">
+          <h2 id="ask-title">I won’t rush your heart, Fatiii.</h2>
+          <p class="ask-sub">Your trust matters more than my impatience. Take your time — jab dil maane.</p>
+          <div class="ask-actions">
+            <button id="btn-forgive" class="btn-forgive" type="button">Okay, baat karte hain</button>
+            <button id="btn-still-mad" class="btn-still-mad" type="button">I still need more time</button>
+          </div>
+          <p id="soft-reply" class="soft-reply" aria-live="polite"></p>
+        </div>
+
+        <div id="forgiven-banner" class="forgiven-banner">
+          <div class="forgiven-heart" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <h3 id="forgiven-title">Thank you, Fatimaa</h3>
+          <p id="forgiven-msg">
+            I’m truly grateful you read this and gave me a chance to speak from the heart.
+            From today, I won’t rely on words—main apne sach aur actions se prove karunga ki your trust is safe with me.
+            Call or text me whenever you feel ready, Fatiii. — Adeeb
+          </p>
+          <button id="btn-hug" class="btn-hug" type="button">Send a gentle hug</button>
+          <p id="hug-count" class="hug-count"></p>
+        </div>
+      </section>
+
+      <footer class="letter-footer">
+        <p id="footer-note">Written with honesty, regret &amp; deep love — for Fatimaa, from Adeeb.</p>
+        <button id="replay-btn" class="replay-link" type="button">Envelope dubara dekho</button>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    /* =====================================================================
+       EASY CUSTOMIZATION — Personalized for Fatimaa (Fatiii) from Adeeb
+       Optional URL overrides: ?name=...&nick=...&from=...
+    ===================================================================== */
+    const CONFIG = {
+      herName: "Fatimaa",
+      nickname: "Fatiii",
+      yourName: "Adeeb",
+      letterParagraphs: [
+        {
+          text: "I know you are deeply hurt and angry right now, Fatiii—aur sach kahoon toh tumhara har gussa bilkul jayaz hai. I didn’t just leave at night without telling you… I lied to you when you deserved the complete truth. Us raat maine sirf ek galti nahi ki, maine tumhare bharose ko thes pahunchayi."
+        },
+        {
+          text: "The worst part isn’t even where I went—it’s that I hid it from you and chose a lie over honesty. Jab koi apna jisse hum sabse zyada pyaar karte hain wahi jhoot bol de, toh dil sirf gussa nahi karta, toot sa jaata hai. I understand why you’re hurting this much, and I am truly, deeply sorry for putting you through that pain."
+        },
+        {
+          text: "“A lie breaks in one second what honesty takes years to build—and main koi bahana bana kar is galti ko halka nahi karna chahta.”",
+          highlight: true
+        },
+        {
+          text: "There are no excuses in this letter—no ‘but’, no defending myself, no blaming anything else. Galti poori tarah meri thi. I should have respected you enough to tell you the truth before stepping out, chahe jo bhi hota. You mean everything to me, phir bhi maine tumhare trust ko lightly liya—and I genuinely regret that with all my heart."
+        },
+        {
+          text: "I’m not asking you to magically forget everything tonight, Fatimaa. I know trust isn’t rebuilt by one website or a few emotional lines—bharosa waqt, sachchai aur roz ke actions se wapas banta hai. All I’m asking is for one honest chance to prove to you, slowly and consistently, that I am learning from this and becoming someone you can truly rely on again."
+        },
+        {
+          text: "From this day forward, whether it’s late at night or something small, chahe baat kitni bhi uncomfortable ho—you will always get the truth from me first. Kuch nahi chhupaunga, kabhi nahi. Because losing your peace and your trust hurts me far more than any difficult conversation ever could."
+        },
+        {
+          text: "Fatiii, take all the time your heart needs. Main kahin nahi ja raha, aur main tumhe force bilkul nahi karunga. I will be right here—patiently, honestly, and wholeheartedly waiting to earn your trust and your smile back, one real step at a time."
+        }
+      ],
+      promises: [
+        {
+          title: "Complete Honesty • Har Baat Sach",
+          text: "Chahe baat kitni bhi chhoti ya uncomfortable ho, I will always tell you the truth first—before you ever have to ask or find out."
+        },
+        {
+          title: "No Hiding, Ever • Kuch Nahi Chhupaunga",
+          text: "I will never step out at night or disappear without letting you know. Transparency and respect for you will always come first."
+        },
+        {
+          title: "Actions Over Words • Sabr & Bharosa",
+          text: "I won’t rush your forgiveness. Main roz apne actions aur honesty se dikhaunga ki your heart and trust are safe with me again."
+        }
+      ],
+      stillMadReplies: [
+        "I completely understand, Fatimaa. Take all the time you need—I’m not going anywhere.",
+        "Tumhara gussa aur hurt bilkul samajh sakta hoon, Fatiii. I’ll wait patiently until you feel ready.",
+        "No pressure at all. Main har din apne actions se prove karunga ki your trust is safe with me.",
+        "Jab bhi dil maane, bas ek message kar dena. I am truly, deeply sorry. — Adeeb"
+      ]
+    };
+
+    /* Read optional URL query params (?name=...&nick=...&from=...) */
+    const params = new URLSearchParams(window.location.search);
+    const herName = (params.get("name") || CONFIG.herName).trim();
+    const nickname = (params.get("nick") || CONFIG.nickname).trim();
+    const yourName = (params.get("from") || CONFIG.yourName).trim();
+
+    /* Populate personal details */
+    document.title = `For ${herName} — From ${yourName}`;
+    document.getElementById("intro-name").textContent = herName;
+    document.getElementById("intro-nickname").textContent = `Meri ${nickname}`;
+    document.getElementById("preview-greeting").textContent = `Dear ${herName},`;
+    document.getElementById("header-name").textContent = `For ${herName}`;
+    document.getElementById("letter-salutation").textContent = `Dear ${herName} (Meri ${nickname}),`;
+    document.getElementById("sender-name").textContent = yourName;
+    document.getElementById("forgiven-title").textContent = `Thank you, ${herName}`;
+
+    /* Pretty date */
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    document.getElementById("letter-date").textContent = formattedDate;
+
+    /* Render letter paragraphs */
+    const letterBody = document.getElementById("letter-body");
+    CONFIG.letterParagraphs.forEach((item) => {
+      const p = document.createElement("p");
+      p.textContent = item.text;
+      p.className = item.highlight ? "highlight-line reveal" : "reveal";
+      letterBody.appendChild(p);
+    });
+
+    /* Render interactive promises */
+    const promisesGrid = document.getElementById("promises-grid");
+    CONFIG.promises.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "promise-card reveal";
+      btn.innerHTML = `
+        <span class="num">
+          <span>PROMISE 0${idx + 1} • VAADA</span>
+          <span class="promise-check" aria-hidden="true">✓</span>
+        </span>
+        <h3>${item.title}</h3>
+        <p>${item.text}</p>
+      `;
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("sealed");
+        if (btn.classList.contains("sealed")) {
+          const rect = btn.getBoundingClientRect();
+          burstPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+        }
+      });
+      promisesGrid.appendChild(btn);
+    });
+
+    /* ==================== GENTLE WEB AUDIO MUSIC BOX ==================== */
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+    const soundBtn = document.getElementById("sound-toggle");
+    const soundLabel = document.getElementById("sound-label");
+
+    // Soft romantic arpeggio notes (Hz)
+    const melody = [
+      349.23, 440.00, 523.25, 659.25, // Fmaj7
+      329.63, 392.00, 493.88, 587.33, // Em7
+      293.66, 349.23, 440.00, 523.25, // Dm7
+      261.63, 329.63, 392.00, 523.25  // Cmaj7
+    ];
+    let noteIndex = 0;
+
+    function playChime(freq) {
+      if (!audioCtx) return;
+      const nowTime = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, nowTime);
+
+      gain.gain.setValueAtTime(0.0001, nowTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, nowTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, nowTime + 2.2);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(nowTime);
+      osc.stop(nowTime + 2.3);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        isPlaying = true;
+        soundBtn.classList.add("playing");
+        soundLabel.textContent = "Playing";
+        playChime(melody[noteIndex % melody.length]);
+        noteIndex++;
+        musicTimer = setInterval(() => {
+          playChime(melody[noteIndex % melody.length]);
+          noteIndex++;
+        }, 720);
+      } catch (e) {
+        // Silently ignore if audio unavailable
+      }
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearInterval(musicTimer);
+      musicTimer = null;
+      soundBtn.classList.remove("playing");
+      soundLabel.textContent = "Music";
+    }
+
+    soundBtn.addEventListener("click", () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    /* ==================== AMBIENT CANVAS (DUST & ROSE PETALS) ==================== */
+    const canvas = document.getElementById("ambient-canvas");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let isLetterOpen = false;
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const ambientParticles = Array.from({ length: 34 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.5 + Math.random() * 2.8,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: 0.25 + Math.random() * 0.45,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.018,
+      alpha: 0.22 + Math.random() * 0.45,
+      kind: Math.random() > 0.45 ? "petal" : "gold"
+    }));
+
+    const bursts = [];
+
+    function burstPetals(originX, originY, count) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
+        const speed = 1.6 + Math.random() * 3.4;
+        bursts.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(ang) * speed,
+          vy: Math.sin(ang) * speed - 1.6,
+          r: 4 + Math.random() * 5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.14,
+          life: 1,
+          decay: 0.011 + Math.random() * 0.009,
+          color: Math.random() > 0.35 ? "#b44650" : "#cfa15d"
+        });
+      }
+    }
+
+    function drawPetal(x, y, r, angle, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.bezierCurveTo(r * 1.1, -r * 0.6, r * 1.0, r * 0.9, 0, r);
+      ctx.bezierCurveTo(-r * 1.0, r * 0.9, -r * 1.1, -r * 0.6, 0, -r);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of ambientParticles) {
+        p.x += p.vx + Math.sin(p.angle) * 0.2;
+        p.y += isLetterOpen ? p.vy : -p.vy * 0.55;
+        p.angle += p.spin;
+
+        if (isLetterOpen && p.y > height + 16) {
+          p.y = -16;
+          p.x = Math.random() * width;
+        } else if (!isLetterOpen && p.y < -16) {
+          p.y = height + 16;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -16) p.x = width + 16;
+        if (p.x > width + 16) p.x = -16;
+
+        if (!isLetterOpen) {
+          ctx.save();
+          ctx.globalAlpha = p.alpha * 0.75;
+          ctx.fillStyle = p.kind === "gold" ? "#dfc491" : "#c76a72";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (p.kind === "petal") {
+          drawPetal(p.x, p.y, p.r * 2.1, p.angle, "#d4979b", p.alpha * 0.55);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = p.alpha * 0.35;
+          ctx.fillStyle = "#c49c56";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.06;
+        b.angle += b.spin;
+        b.life -= b.decay;
+        if (b.life <= 0) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        drawPetal(b.x, b.y, b.r, b.angle, b.color, b.life * 0.9);
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    /* ==================== ENVELOPE OPEN TRANSITION ==================== */
+    const envelopeBtn = document.getElementById("envelope-btn");
+    const introStage = document.getElementById("intro-stage");
+    const letterStage = document.getElementById("letter-stage");
+    const replayBtn = document.getElementById("replay-btn");
+    let observer = null;
+
+    function setupRevealObserver() {
+      const elements = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        if (observer) observer.disconnect();
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        elements.forEach((el, idx) => {
+          if (idx < 3) {
+            setTimeout(() => el.classList.add("in-view"), 120 + idx * 180);
+          }
+          observer.observe(el);
+        });
+      } else {
+        elements.forEach((el) => el.classList.add("in-view"));
+      }
+    }
+
+    function openEnvelope() {
+      if (envelopeBtn.classList.contains("opening")) return;
+      envelopeBtn.classList.add("opening");
+      const rect = envelopeBtn.getBoundingClientRect();
+      burstPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+      startMusic();
+
+      setTimeout(() => {
+        isLetterOpen = true;
+        document.body.classList.add("is-open");
+        introStage.classList.add("hidden");
+        letterStage.classList.add("visible");
+        window.scrollTo(0, 0);
+        setupRevealObserver();
+      }, 980);
+    }
+
+    envelopeBtn.addEventListener("click", openEnvelope);
+
+    replayBtn.addEventListener("click", () => {
+      isLetterOpen = false;
+      document.body.classList.remove("is-open");
+      letterStage.classList.remove("visible");
+      envelopeBtn.classList.remove("opening");
+      introStage.classList.remove("hidden");
+      window.scrollTo(0, 0);
+    });
+
+    /* ==================== FORGIVENESS INTERACTION ==================== */
+    const btnForgive = document.getElementById("btn-forgive");
+    const btnStillMad = document.getElementById("btn-still-mad");
+    const softReply = document.getElementById("soft-reply");
+    const askPrompt = document.getElementById("ask-prompt");
+    const forgivenBanner = document.getElementById("forgiven-banner");
+    const btnHug = document.getElementById("btn-hug");
+    const hugCount = document.getElementById("hug-count");
+
+    let madClicks = 0;
+    let hugs = 0;
+
+    btnStillMad.addEventListener("click", () => {
+      const reply = CONFIG.stillMadReplies[Math.min(madClicks, CONFIG.stillMadReplies.length - 1)];
+      softReply.textContent = reply;
+      madClicks++;
+      if (madClicks >= CONFIG.stillMadReplies.length) {
+        btnStillMad.textContent = `Whenever you’re ready, ${herName}`;
+      }
+    });
+
+    btnForgive.addEventListener("click", () => {
+      const rect = btnForgive.getBoundingClientRect();
+      burstPetals(rect.left + rect.width / 2, rect.top, 42);
+      setTimeout(() => {
+        burstPetals(window.innerWidth * 0.25, window.innerHeight * 0.4, 24);
+        burstPetals(window.innerWidth * 0.75, window.innerHeight * 0.4, 24);
+      }, 260);
+      askPrompt.style.display = "none";
+      forgivenBanner.classList.add("show");
+    });
+
+    btnHug.addEventListener("click", () => {
+      hugs++;
+      const rect = btnHug.getBoundingClientRect();
+      burstPetals(rect.left + rect.width / 2, rect.top, 18);
+      hugCount.textContent =
+        hugs === 1
+          ? "1 gentle hug sent • Dil se"
+          : `${hugs} gentle hugs sent • Dil se`;
+    });
+  </script>
+</body>
+</html>
